@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Loader | 99 Night in Forest v0.2.0</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #2e005f 0%, #0e1937 100%);
+    color: #f4fcff;
+    font-family: 'Share Tech Mono', 'Fira Mono', monospace;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .xeno-card {
+    background: rgba(36,26,84,0.96);
+    box-shadow: 0 10px 32px 0 rgba(73,52,181,0.42), 0 1.5px 9px 0 #3907ae6e;
+    border-radius: 16px;
+    max-width: 520px;
+    padding: 2rem 2.5rem 1.5rem 2.5rem;
+    margin: 36px auto;
+    border: 1.5px solid #5d6dff85;
+    backdrop-filter: blur(2px);
+  }
+  h1 {
+    font-size: 1.8em;
+    letter-spacing: 0.02em;
+    color: #aee7ff;
+    margin-bottom: 0.5em;
+    text-align: center;
+    text-shadow: 0 2px 32px #401bae99;
+  }
+  .desc {
+    text-align: center;
+    font-size: 1em;
+    color: #eecbff;
+    margin-bottom: 2em;
+  }
+  pre {
+    background: #171351f0;
+    color: #81f2fa;
+    border-radius: 11px;
+    font-size: 1.25em;
+    font-family: inherit;
+    padding: 1.2em 1em;
+    margin: 0 0 1.2em 0;
+    border: 1px solid #4495e3a0;
+    box-shadow: 0 0 18px 0 #26035c40;
+    user-select: all;
+    white-space: pre-wrap;
+    word-break: break-all;
+    transition: box-shadow 0.2s;
+  }
+  button {
+    display: block;
+    margin: 0 auto 0.7em auto;
+    padding: 0.6em 2em;
+    font-size: 1.1em;
+    text-shadow: 0 2px 10px #5121ff90;
+    border-radius: 6px;
+    border: none;
+    background: linear-gradient(90deg, #681cff 20%, #211760 100%);
+    color: #f7f7ff;
+    font-family: inherit;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    box-shadow: 0 2px 15px #5421ff87;
+    cursor: pointer;
+    transition: background 0.18s, box-shadow 0.18s;
+  }
+  button:active, button:focus {
+    background: linear-gradient(90deg, #914be9 15%, #3907ae 100%);
+    box-shadow: 0 2px 20px #6823ffb9;
+    outline: none;
+  }
+  .credit {
+    color: #b3adc9;
+    font-size: 0.92em;
+    text-align: center;
+    opacity: 0.83;
+    margin-top: 13px;
+    text-shadow: 0 1px 11px #2e005f31;
+  }
+  @media screen and (max-width: 600px) {
+    .xeno-card { padding: 0.9em 0.4em; }
+    pre { font-size: 1em;}
+  }
+</style>
+<!-- ฟอนต์ tech mono -->
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="xeno-card">
+  <h1>99 Night in Forest v0.2.0<br>Universal Loader Script</h1>
+  <div class="desc">สคริปต์ Loader นี้ใช้ได้กับทุก Executor<br>ใช้ง่าย แค่กดปุ่มด้านล่างเพื่อคัดลอกไปใช้ฟรี!</div>
+  <pre id="loaderCode">loadstring(game:HttpGet('https://pastebin.com/raw/eYGexhDi', true))()</pre>
+  <button onclick="copyXeno()">คัดลอก Loader Script</button>
+  <div class="credit">
+    powered by <b>pun_pun102030</b> | universal executor style
+  </div>
+</div>
+<script>
+function copyXeno() {
+    const code = document.getElementById('loaderCode').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code)
+        .then(()=>{alert("คัดลอก loader script สำเร็จ!");});
+    } else {
+      // Fallback สำหรับ browser ที่ไม่รองรับ clipboard API
+      let textarea = document.createElement("textarea");
+      textarea.value = code;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        alert("คัดลอก loader script สำเร็จ!");
+      } catch (err) {
+        alert("เบราว์เซอร์นี้ไม่รองรับการคัดลอกอัตโนมัติ กรุณาคัดลอกด้วยตัวเอง");
+      }
+      document.body.removeChild(textarea);
+    }
+}
+</script>
+</body>
+</html>
